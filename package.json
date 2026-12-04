@@ -1,0 +1,33 @@
+{
+  "name": "job-application-tracker-api",
+  "version": "1.0.0",
+  "description": "This is the backend of my Job Application Tracker API that enables users to manage, track, and analyze job applications in one place, with role-based access, filtering, and analytics features.",
+  "homepage": "https://github.com/Massaquoi9/job-application-tracker-API#readme",
+  "bugs": {
+    "url": "https://github.com/Massaquoi9/job-application-tracker-API/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Massaquoi9/job-application-tracker-API.git"
+  },
+  "license": "ISC",
+  "author": "Tonney Massaquoi",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "cross-env NODE_ENV=development node --watch src/index.js",
+    "//": "to have it work cross-platform, install npm install --save-dev cross-env",
+    "test": "NODE_ENV=test node src/index.js",
+    "prod": "NODE_ENV=production node src/index.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "path": "^0.12.7",
+    "z": "^1.0.9",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0"
+  }
+}
