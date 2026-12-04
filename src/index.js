@@ -1,8 +1,11 @@
 import app from "./app.js";
 import { env } from "./config/env.js";
+import { checkConnection } from "./db/client.js";
 
 async function startServer() {
   try {
+    await checkConnection();
+    console.log("Connected to MySQL");
 
     const server = app.listen(env.PORT, () => {
       console.log(`Job Tracker running on http://localhost:${env.PORT}`);
