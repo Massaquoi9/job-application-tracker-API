@@ -5,7 +5,9 @@ export const pool = mysql.createPool({
   host: env.DB_HOST,
   user: env.DB_USER,
   password: env.DB_PASSWORD,
-  name: env.DB_NAME
+  database: env.DB_NAME,
+  waitForConnections: true,
+  connectionLimit: 10
 });
 
 export async function checkConnection() {

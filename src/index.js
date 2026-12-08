@@ -1,6 +1,6 @@
 import app from "./app.js";
 import { env } from "./config/env.js";
-import { checkConnection } from "./db/client.js";
+import { checkConnection, pool } from "./db/client.js";
 
 async function startServer() {
   try {
