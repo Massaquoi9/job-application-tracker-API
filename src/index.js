@@ -1,6 +1,6 @@
 import app from "./app.js";
 import { env } from "./config/env.js";
-import { checkConnection, pool } from "./db/client.js";
+import { checkConnection, prisma } from "./db/client.js";
 
 async function startServer() {
   try {
@@ -13,7 +13,7 @@ async function startServer() {
 
     const shutdown = () => {
       server.close(async () => {
-        await pool.end();
+        await prisma.$disconnect();
         process.exit(0);
       });
     };

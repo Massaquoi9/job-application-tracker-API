@@ -1,16 +1,18 @@
-import mysql from "mysql2/promise"
-import { env } from "../config/env.js"
+import { PrismaClient } from "@prisma/client";
+import { PrismaMariaDb } from "@prisma/adapter-mariadb";
+import { env } from "../config/env.js";
 
-export const pool = mysql.createPool({
+const adapter = new PrismaMariaDb({
   host: env.DB_HOST,
   user: env.DB_USER,
   password: env.DB_PASSWORD,
   database: env.DB_NAME,
-  waitForConnections: true,
-  connectionLimit: 10
+  connectionLimit: 10,
+  allowPublicKeyRetrieval: true, // local dev only
 });
 
+export const prisma = new PrismaClient({ adapter });
+
 export async function checkConnection() {
-  const connection = await pool.getConnection();
-  connection.release();
+  await prisma.$queryRaw`SELECT 1`;
 }
