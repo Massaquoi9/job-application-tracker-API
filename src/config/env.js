@@ -23,12 +23,14 @@ const schema = z.object({
   DB_USER: z.string(),
   DB_PASSWORD: z.string(),
   DB_NAME: z.string(),
+  JWT_SECRET: z.string().min(32),
+  JWT_EXPIRES_IN: z.string().default("1d")
 })
 
 const parsed = schema.safeParse(process.env);
 
 if (!parsed.success) {
-  console.error("Invalid environment variables:", parsed.error.flatten().fieldErrors);
+  console.error("Invalid environment variables:", z.flattenError(parsed.error).fieldErrors);
   process.exit(1);
 }
 
