@@ -12,7 +12,7 @@ export function requireAuth(req, res, next) {
 
   try {
     const payload = jwt.verify(token, env.JWT_SECRET, { algorithms: ["HS256"] });
-    req.user = { id: Number(payload.sub) };
+    req.user = { id: payload.sub };
     next();
   } catch {
     next(new AppError("Invalid or expired token", 401));
