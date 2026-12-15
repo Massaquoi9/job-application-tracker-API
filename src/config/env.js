@@ -24,7 +24,8 @@ const schema = z.object({
   DB_PASSWORD: z.string(),
   DB_NAME: z.string(),
   JWT_SECRET: z.string().min(32),
-  JWT_EXPIRES_IN: z.string().default("1d")
+  JWT_EXPIRES_IN: z.string().default("1d"),
+  APP_URL: z.url()
 })
 
 const parsed = schema.safeParse(process.env);

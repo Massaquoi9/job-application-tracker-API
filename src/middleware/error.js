@@ -1,4 +1,5 @@
 import { env } from "../config/env.js";
+import { AppError } from "../lib/AppError.js";
 
 export function errorHandler(err, req, res, next) {
   const status = err.status ?? 500;
@@ -13,5 +14,6 @@ export function errorHandler(err, req, res, next) {
     message: status >= 500 ? "Server Error" : err.message,
     ...(err.details && { details: err.details }),
     ...(env.NODE_ENV === "development" && { stack: err.stack }),
+    ...(err instanceof AppError && err.code && { code: err.code }),
   });
 }

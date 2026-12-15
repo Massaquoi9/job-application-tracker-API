@@ -24,3 +24,10 @@ export const loginBody = z.object({
   email,
   password: loginPassword,
 });
+
+export const forgotPasswordBody = z.object({ email });
+
+export const resetPasswordBody = z.object({
+  token: z.string().length(64),
+  password: registerPassword,
+});
