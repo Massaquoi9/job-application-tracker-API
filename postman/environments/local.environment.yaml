@@ -1,0 +1,9 @@
+name: local
+values:
+  - key: baseUrl
+    value: ''
+  - key: token
+    value: ''
+  - key: appId
+    value: ''
+color: 0
