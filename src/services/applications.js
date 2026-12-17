@@ -1,13 +1,16 @@
 import { prisma } from "../db/client.js";
 import { AppError } from "../lib/AppError.js";
 
-export async function listApplications(userId, { status, page, limit }) {
+export async function listApplications(userId, { status, q, page, limit }) {
   const where = {
     user_id: userId,
     deleted_at: null,
     ...(status && { status }),
+    ...(q && {
+      OR: [{ company: { contains: q } }, { job_title: { contains: q } }],
+    }),
   };
-
+  
   const [items, total] = await prisma.$transaction([
     prisma.jobApplication.findMany({
       where,
@@ -36,14 +39,27 @@ export function createApplication(userId, data) {
 }
 
 export async function updateApplication(userId, id, data) {
-  await getApplication(userId, id);
-  return prisma.jobApplication.update({ where: { id }, data });
+  const existing = await getApplication(userId, id);
+
+  const min = data.salary_min !== undefined ? data.salary_min : existing.salary_min;
+  const max = data.salary_max !== undefined ? data.salary_max : existing.salary_max;
+  if (min != null && max != null && Number(min) > Number(max)) {
+    throw new AppError("salary_min cannot exceed salary_max", 400);
+  }
+
+  const { count } = await prisma.jobApplication.updateMany({
+    where: { id, user_id: userId, deleted_at: null },
+    data,
+  });
+  if (count === 0) throw new AppError("Application not found", 404);
+
+  return getApplication(userId, id);
 }
 
 export async function deleteApplication(userId, id) {
-  await getApplication(userId, id);
-  await prisma.jobApplication.update({
-    where: { id },
+  const { count } = await prisma.jobApplication.updateMany({
+    where: { id, user_id: userId, deleted_at: null },
     data: { deleted_at: new Date() },
   });
+  if (count === 0) throw new AppError("Application not found", 404);
 }

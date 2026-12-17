@@ -15,15 +15,15 @@ function signToken(userId) {
     expiresIn: env.JWT_EXPIRES_IN,
     algorithm: "HS256",
   });
-};
+}
 
 function serializeUser(user) {
   return {
-    id: user.id.toString(),
+    id: user.id,
     email: user.email,
     created_at: user.created_at,
   };
-};
+}
 
 export async function register({ email, password }) {
   const password_hash = await bcrypt.hash(password, SALT_ROUNDS);
@@ -117,7 +117,7 @@ export async function resetPassword({ token, password }) {
       data: { revoked_at: new Date() },
     }),
   ]);
-};
+}
 
 const REFRESH_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -132,7 +132,7 @@ async function issueRefreshToken(userId, familyId = crypto.randomUUID()) {
     },
   });
   return token;
-};
+}
 
 export async function refreshSession(oldToken) {
   if (!oldToken) throw new AppError("Authentication required", 401);
@@ -163,7 +163,7 @@ export async function refreshSession(oldToken) {
     accessToken: signToken(record.user_id),
     refreshToken: await issueRefreshToken(record.user_id, record.family_id),
   };
-};
+}
 
 export async function logout(token) {
   if (!token) return;

@@ -17,7 +17,9 @@
   "scripts": {
     "dev": "cross-env NODE_ENV=development node --watch src/index.js",
     "//": "to have it work cross-platform, install npm install --save-dev cross-env",
-    "test": "NODE_ENV=test node src/index.js",
+    "db:migrate:test": "cross-env NODE_ENV=test prisma migrate deploy --config ./prisma7.config.js",
+    "test": "cross-env NODE_ENV=test vitest run",
+    "test:watch": "cross-env NODE_ENV=test vitest",
     "prod": "cross-env NODE_ENV=production node --watch src/index.js"
   },
   "dependencies": {
@@ -35,7 +37,9 @@
   },
   "devDependencies": {
     "cross-env": "^10.1.0",
-    "prisma": "^7.10.1"
+    "prisma": "^7.10.1",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
   },
   "allowScripts": {
     "@prisma/engines@7.10.1": true,

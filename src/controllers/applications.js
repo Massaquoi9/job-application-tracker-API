@@ -10,8 +10,6 @@ export async function getOne(req, res) {
 
 export async function create(req, res) {
   const application = await service.createApplication(req.user.id, req.validated.body);
-  console.log(application);
-  console.log(typeof application.id);
   res.status(201).json(application);
 }
 

@@ -1,7 +1,12 @@
 import { config } from "dotenv";
 import { defineConfig, env } from "prisma/config"
 
-config({path: ".env.dev"});
+const envFile =
+  process.env.NODE_ENV === "test"
+    ? ".env.test"
+    : ".env.dev";
+
+config({ path: envFile });
 
 export default defineConfig({
   schema: "prisma/schema.prisma",
